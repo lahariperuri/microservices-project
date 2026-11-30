@@ -6,7 +6,7 @@ pipeline {
             steps {
                 script {
                     withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
-                        sh "docker build -t perurilahari/adservice:latest ."
+                        sh "docker build -t perurilahari/k8s-p2:adservice ."
                     }
                 }
             }
@@ -16,7 +16,7 @@ pipeline {
             steps {
                 script {
                     withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
-                        sh "docker push perurilahari/adservice:latest "
+                        sh "docker push perurilahari/k8s-p2:adservice "
                     }
                 }
             }
