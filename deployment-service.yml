@@ -28,7 +28,7 @@ spec:
               - ALL
           privileged: false
           readOnlyRootFilesystem: true
-        image: perurilahari/emailservice:latest
+        image: perurilahari/k8s-p2:emailservice
         ports:
         - containerPort: 8080
         env:
@@ -81,7 +81,7 @@ spec:
       serviceAccountName: default
       containers:
         - name: server
-          image: perurilahari/checkoutservice:latest
+          image: perurilahari/k8s-p2:checkoutservice
           ports:
           - containerPort: 5050
           readinessProbe:
@@ -143,7 +143,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
       - name: server
-        image: perurilahari/recommendationservice:latest
+        image: perurilahari/k8s-p2:recommendationservice
         ports:
         - containerPort: 8080
         readinessProbe:
@@ -200,7 +200,7 @@ spec:
       serviceAccountName: default
       containers:
         - name: server
-          image: perurilahari/frontend:latest
+          image: perurilahari/k8s-p2:frontend
           ports:
           - containerPort: 8080
           readinessProbe:
@@ -297,7 +297,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
       - name: server
-        image: perurilahari/paymentservice:latest
+        image: perurilahari/k8s-p2:paymentservice
         ports:
         - containerPort: 50051
         env:
@@ -349,7 +349,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
       - name: server
-        image: perurilahari/productcatalogservice:latest
+        image: perurilahari/k8s-p2:productcatalogservice
         ports:
         - containerPort: 3550
         env:
@@ -401,7 +401,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
       - name: server
-        image: perurilahari/cartservice:latest
+        image: perurilahari/k8s-p2:cartservice
         ports:
         - containerPort: 7070
         env:
@@ -465,7 +465,7 @@ spec:
               - ALL
           privileged: false
           readOnlyRootFilesystem: true
-        image: perurilahari/loadgenerator:latest
+        image: perurilahari/k8s-p2:loadgenerator
         env:
         - name: FRONTEND_ADDR
           value: "frontend:80"
@@ -496,7 +496,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
       - name: server
-        image: perurilahari/currencyservice:latest
+        image: perurilahari/k8s-p2:currencyservice
         ports:
         - name: grpc
           containerPort: 7000
@@ -548,7 +548,7 @@ spec:
       serviceAccountName: default
       containers:
       - name: server
-        image: perurilahari/shippingservice:latest
+        image: perurilahari/k8s-p2:shippingservice
         ports:
         - containerPort: 50051
         env:
@@ -654,7 +654,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
       - name: server
-        image: perurilahari/adservice:latest
+        image: perurilahari/k8s-p2:adservice
         ports:
         - containerPort: 9555
         env:
