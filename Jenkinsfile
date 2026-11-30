@@ -8,7 +8,7 @@ pipeline {
                     dir('src') {
 
                     withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
-                        sh "docker build -t perurilahari/cartservice:latest ."
+                        sh "docker build -t perurilahari/k8s-p2:cartservice ."
                     }
                         }
                 }
@@ -19,7 +19,7 @@ pipeline {
             steps {
                 script {
                     withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
-                        sh "docker push perurilahari/cartservice:latest "
+                        sh "docker push perurilahari/k8s-p2:cartservice "
                     }
                 }
             }
